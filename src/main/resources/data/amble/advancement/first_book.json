@@ -1,0 +1,55 @@
+{
+	"parent": "minecraft:adventure/minecraft_trials_edition",
+	"criteria": {
+		"book": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"predicates": {
+							"minecraft:stored_enchantments": [
+								{
+									"enchantments": "amble:amble"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"boots": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"predicates": {
+							"minecraft:enchantments": [
+								{
+									"enchantments": "amble:amble"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "minecraft:enchanted_book",
+			"count": 1
+		},
+		"title": {
+			"translate": "advancements.amble.first_book.title"
+		},
+		"description": {
+			"translate": "advancements.amble.first_book.description"
+		}
+	},
+	"requirements": [
+		[
+			"book",
+			"boots"
+		]
+	]
+}

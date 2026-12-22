@@ -14,6 +14,7 @@ public class AmbleConfig {
 	public static final ModConfigSpec.IntValue JUMP_DURABILITY_COST;
 	public static final ModConfigSpec.DoubleValue JUMP_EXHAUSTION;
 	public static final ModConfigSpec.IntValue JUMP_FALL_RESET_LEVEL;
+	public static final ModConfigSpec.BooleanValue WIND_CHARGE_REFUND;
 
 	public static final ModConfigSpec.BooleanValue NO_BLOCK_SLOWDOWN;
 	public static final ModConfigSpec.BooleanValue NO_SLIME_SLOWDOWN;
@@ -55,6 +56,10 @@ public class AmbleConfig {
 			.translation(k("fall_reset_level"))
 			.comment("Minimum Amble level at which a double jump resets fall distance, 0 disables")
 			.defineInRange("fall_reset_level", 2, 0, 3);
+		WIND_CHARGE_REFUND = b
+			.translation(k("wind_charge_refund"))
+			.comment("Being hit by a wind burst gives the air jumps back")
+			.define("wind_charge_refund", true);
 		b.pop();
 
 		b.translation(k("passives")).comment("Amble II passives").push("passives");

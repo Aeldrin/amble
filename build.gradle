@@ -20,6 +20,27 @@ base {
 	archivesName = mod_id
 }
 
+repositories {
+	maven {
+		name = "Modrinth"
+		url = "https://api.modrinth.com/maven"
+		content {
+			includeGroup "maven.modrinth"
+		}
+	}
+	maven {
+		name = "CurseMaven"
+		url = "https://www.cursemaven.com"
+		content {
+			includeGroup "curse.maven"
+		}
+	}
+	maven {
+		name = "shedaniel Maven"
+		url = "https://maven.shedaniel.me/"
+	}
+}
+
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 runs {
@@ -39,6 +60,10 @@ runs {
 		argument '--nogui'
 	}
 
+	gameTestServer {
+		systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+	}
+
 	data {
 		arguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
 	}
@@ -50,6 +75,12 @@ configurations {
 
 dependencies {
 	implementation "net.neoforged:neoforge:${neo_version}"
+
+	// Optional recipe viewers: only needed to compile their plugins
+	compileOnly "curse.maven:jei-238222:7420587"
+	compileOnly "maven.modrinth:emi:1.1.22+1.21.1+neoforge"
+	compileOnly "me.shedaniel.cloth:cloth-config-neoforge:15.0.140"
+	compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:16.0.799"
 }
 
 tasks.withType(ProcessResources).configureEach {

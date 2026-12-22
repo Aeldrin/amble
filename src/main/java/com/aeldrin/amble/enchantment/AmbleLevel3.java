@@ -28,8 +28,10 @@ public class AmbleLevel3 {
 	private static final ResourceLocation SAFE_FALL_ID =
 		ResourceLocation.fromNamespaceAndPath(Amble.MODID, "l3_safe_fall");
 
-	// Vanilla step height is 0.6; +0.5 lets the player walk up full blocks
+	// Vanilla step height is 0.6; +0.5 lets the player walk up full blocks.
+	// If another mod already raises it, only the missing part is added.
 	private static final double STEP_BONUS = 0.5;
+	private static final double STEP_TARGET = 1.1;
 
 	// Called every server tick from AmbleEnchantment.onPlayerTick.
 	// Transient modifiers are not saved, and attributes sync to the client,
@@ -41,12 +43,32 @@ public class AmbleLevel3 {
 		setModifier(player, Attributes.JUMP_STRENGTH, JUMP_ID,
 			l3 && jumpBonus > 0 ? jumpBonus : 0);
 		setModifier(player, Attributes.STEP_HEIGHT, STEP_ID,
-			l3 && AmbleConfig.get(AmbleConfig.L3_STEP_UP) ? STEP_BONUS : 0);
+			l3 && AmbleConfig.get(AmbleConfig.L3_STEP_UP) ? missingStep(player) : 0);
 
 		// Three stronger jumps chained reach about 5 blocks, above the
 		// vanilla 3 block safe fall, so the bonus covers the player's own jumps
 		setModifier(player, Attributes.SAFE_FALL_DISTANCE, SAFE_FALL_ID,
 			l3 ? AmbleConfig.get(AmbleConfig.L3_SAFE_FALL_BONUS) : 0);
+	}
+
+	private static double missingStep(Player player) {
+		AttributeInstance instance = player.getAttribute(Attributes.STEP_HEIGHT);
+		if (instance == null) return 0;
+
+		// Step height without our own modifier
+		double base = instance.getBaseValue();
+		double multipliedBase = 0;
+		double multipliedTotal = 1;
+		for (AttributeModifier modifier : instance.getModifiers()) {
+			if (modifier.is(STEP_ID)) continue;
+			switch (modifier.operation()) {
+				case ADD_VALUE -> base += modifier.amount();
+				case ADD_MULTIPLIED_BASE -> multipliedBase += modifier.amount();
+				case ADD_MULTIPLIED_TOTAL -> multipliedTotal *= 1 + modifier.amount();
+			}
+		}
+		double others = base * (1 + multipliedBase) * multipliedTotal;
+		return Math.max(0, Math.min(STEP_BONUS, STEP_TARGET - others));
 	}
 
 	// Amount 0 means "no modifier"; a changed amount (config edit) is re-applied

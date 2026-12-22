@@ -1,6 +1,6 @@
 {
-	"enchantment.amble.amble": "Wanderstep",
-	"fml.menu.mods.info.description.amble": "Wanderstep: a boot enchantment found in Trial Chamber vaults.\n\nI - Double jump in mid-air.\nII - Ignore slowdown from soul sand, honey and slime, walk on magma unharmed, land safely on hay and slime.\nIII - Anvil only (two Amble II). Two air jumps, stronger jumps, higher safe fall, step up full blocks, silent steps, walk on powder snow, no crop trampling.\n\nEverything is configurable per world.",
+	"enchantment.amble.amble": "Amble",
+	"fml.menu.mods.info.description.amble": "Amble: a boot enchantment found in Trial Chamber vaults.\n\nI - Double jump in mid-air.\nII - Ignore slowdown from soul sand, honey and slime, walk on magma unharmed, land safely on hay and slime.\nIII - Anvil only (two Amble II). Two air jumps, stronger jumps, higher safe fall, step up full blocks, silent steps, walk on powder snow, no crop trampling.\n\nA wind charge burst gives the air jumps back.\n\nEverything is configurable per world.",
 	"amble.configuration.section.amble.server.toml": "Amble Settings",
 	"amble.configuration.section.amble.server.toml.title": "Amble Settings",
 	"amble.configuration.loot": "Loot",
@@ -42,5 +42,23 @@
 	"amble.configuration.powder_snow_walk": "Powder Snow Walking",
 	"amble.configuration.powder_snow_walk.tooltip": "Walk on powder snow like with leather boots",
 	"amble.configuration.no_trample": "No Trampling",
-	"amble.configuration.no_trample.tooltip": "Landing on farmland does not trample it"
+	"amble.configuration.no_trample.tooltip": "Landing on farmland does not trample it",
+	"enchantment.amble.amble.desc.1": "Press jump in mid-air to jump once more.",
+	"enchantment.amble.amble.desc.2": "Double jump that also stops a fall. Soul sand, honey and slime do not slow you down, magma does not burn, hay and slime are safe to land on.",
+	"enchantment.amble.amble.desc.3": "Two stronger air jumps and everything from level II. Step up full blocks, walk silently and on powder snow, never trample crops.",
+	"amble.info.source.1": "Found in Trial Vaults (%s chance).",
+	"amble.info.source.2": "Found in Ominous Vaults (%s chance).",
+	"amble.info.source.3": "Combine two Amble II on an anvil.",
+	"advancements.amble.first_book.title": "Light on Your Feet",
+	"advancements.amble.first_book.description": "Get the Amble enchantment",
+	"advancements.amble.level_3.title": "Walking on Air",
+	"advancements.amble.level_3.description": "Combine two Amble II into Amble III",
+	"advancements.amble.fall_save.title": "Second Wind",
+	"advancements.amble.fall_save.description": "Stop a long fall with an air jump right above the ground",
+	"amble.configuration.section.amble.client.toml": "Display",
+	"amble.configuration.section.amble.client.toml.title": "Amble Display",
+	"amble.configuration.show_indicator": "Air Jump Indicator",
+	"amble.configuration.show_indicator.tooltip": "Show the remaining air jumps below the crosshair while in the air",
+	"amble.configuration.wind_charge_refund": "Wind Restores Jumps",
+	"amble.configuration.wind_charge_refund.tooltip": "Being hit by a wind burst (wind charge, breeze) gives the air jumps back"
 }

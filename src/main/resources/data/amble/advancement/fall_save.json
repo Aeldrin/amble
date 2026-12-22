@@ -1,0 +1,25 @@
+{
+	"parent": "amble:first_book",
+	"criteria": {
+		"saved": {
+			"trigger": "amble:fall_save"
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "minecraft:feather",
+			"count": 1
+		},
+		"title": {
+			"translate": "advancements.amble.fall_save.title"
+		},
+		"description": {
+			"translate": "advancements.amble.fall_save.description"
+		}
+	},
+	"requirements": [
+		[
+			"saved"
+		]
+	]
+}
