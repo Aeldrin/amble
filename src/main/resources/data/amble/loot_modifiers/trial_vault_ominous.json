@@ -1,0 +1,11 @@
+{
+	"type": "amble:add_amble_book",
+	"conditions": [
+		{
+			"condition": "neoforge:loot_table_id",
+			"loot_table_id": "minecraft:chests/trial_chambers/reward_ominous"
+		}
+	],
+	"level": 2,
+	"ominous": true
+}

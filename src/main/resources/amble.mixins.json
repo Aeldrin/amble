@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"minVersion": "0.8.5",
+	"package": "com.aeldrin.amble.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"AmbleSlimeMixin",
+		"AmbleSnowMixin",
+		"AmbleSpeedMixin"
+	],
+	"client": [],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

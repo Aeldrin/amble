@@ -1,0 +1,36 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "Spector"
+logoFile = "logo.png"
+description = '''
+Wanderstep: a boot enchantment found in Trial Chamber vaults.
+
+I   - Double jump in mid-air.
+II  - Ignore slowdown from soul sand, honey and slime, walk on magma unharmed, land safely on hay and slime.
+III - Anvil only (two Amble II). Two air jumps, stronger jumps, higher safe fall, step up full blocks, silent steps, walk on powder snow, no crop trampling.
+
+Everything is configurable per world.
+'''
+
+[[mixins]]
+config = "amble.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neo_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
